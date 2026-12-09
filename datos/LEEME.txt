@@ -1,0 +1,1 @@
+Aquí el controlador guarda registro_integrador.csv y las ventanas de cada pieza (datos/ventanas/).
