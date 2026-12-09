@@ -72,7 +72,7 @@ Todos los módulos exponen la misma función: `opinar(ventana_cruda)` devuelve e
 | Semana | Decisión | Por qué |
 |---|---|---|
 | 10 | **Cada módulo detecta sus propias anomalías** (un autoencoder por dominio) | Cada familia de piezas es de un solo sensor: un autoencoder por módulo aprende "normal" con las piezas que de verdad le corresponden. Un autoencoder compartido necesitaría piezas que tengan color, tamaño y estado a la vez, y mis piezas son de una sola familia. |
-| 12 | **Política de anomalías: se acepta solo si al menos 2 módulos reconocen la pieza** | Toda pieza real tiene dos propiedades (tamaño + color, o tamaño + estado). Con "basta uno", en la prueba en vivo pasaron el portapilas (como "grande") y el squishy (como "verde"). Una anomalía en un solo módulo no rechaza, porque una pieza de color siempre se ve rara para el módulo de estado. |
+| 12 | **Política de anomalías: se acepta solo si al menos 2 módulos reconocen la pieza y uno es tamaño** | Toda pieza real tiene dos propiedades y una siempre es su tamaño. Con "basta uno" pasaron el portapilas y el squishy; con "al menos 2" pasó el squishy (engañó a color y estado, pero no a tamaño). Una anomalía en un solo módulo no rechaza, porque una pieza de color siempre se ve rara para el módulo de estado. |
 | 13 | **Fusión por combinación:** el sistema junta lo que reconoce cada módulo ("roja + mediana", "marcada + chica"). Si no llegan 2 módulos pero alguno duda (baja confianza), responde **NO SÉ** y la rechaza | La mediana de color también es la mediana de tamaño, y la chica de estado también es la chica de tamaño. |
 | 13 | **LED (jerarquía):** estado, luego color, luego tamaño | Una orden por pieza. En control de calidad lo más importante es el estado de la superficie; las piezas de color y la grande también son lisas, así que prenden "lisa". |
 | 13 | **Acción de rechazo:** prender los 3 LEDs (`X`) | Se distingue de las 3 clases, que prenden un solo LED. |
@@ -85,7 +85,7 @@ Cada pieza queda en `datos/registro_integrador.csv` (decisión y la opinión de 
 
 **Preguntas de arbitraje (semana 13):**
 
-- *Si un módulo dice anomalía y los otros clasifican con confianza, ¿qué gana?* Ganan los que clasifican, siempre que sean al menos 2: toda pieza real tiene dos propiedades, así que siempre se ve "rara" para el tercer módulo. Si solo uno la reconoce, se rechaza.
+- *Si un módulo dice anomalía y los otros clasifican con confianza, ¿qué gana?* Ganan los que clasifican, siempre que sean al menos 2 y uno sea tamaño: toda pieza real tiene dos propiedades, así que siempre se ve "rara" para el tercer módulo. Si no, se rechaza.
 - *Si dos módulos clasifican cosas incompatibles, ¿es anomalía?* En mi sistema no hay propiedades incompatibles: color, tamaño y estado son cosas distintas de la misma pieza, así que se juntan ("roja + mediana"). El conflicto real es cuando ninguno está seguro: ahí responde **NO SÉ**.
 - *Jerarquía (no votación):* los módulos responden preguntas distintas, así que no tiene sentido votar entre "roja" y "grande". Manda el estado de la superficie, porque en control de calidad dejar pasar un bloque rayado cuesta más que desviarlo; después color y después tamaño.
 

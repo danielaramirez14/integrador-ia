@@ -76,6 +76,21 @@ Mejoró de 1 a 2 piezas raras rechazadas, pero el squishy engañó a dos módulo
 
 **Versión 3:** se acepta solo si al menos 2 módulos la reconocen **y uno de ellos es tamaño**. Con las opiniones de las pruebas 1 y 2, la versión 3 acepta las 6 piezas normales y rechaza las 6 piezas raras.
 
+### Prueba en vivo 3 (versión 3, final)
+
+| Pieza | Color | Tamaño | Estado | Decisión |
+|---|---|---|---|---|
+| Mediana roja | rojo | mediana | lisa | lisa + rojo + mediana, LED de lisa ✅ |
+| Chica marcada | verde | chica | marcada | marcada + verde + chica, LED de marcada ✅ |
+| Grande | verde | grande | lisa | lisa + verde + grande, LED de lisa ✅ |
+| Portapilas (rara) | anomalía | grande | anomalía | rechazo ✅ |
+| Squishy (rara) | verde | chica | lisa | **aceptada como lisa + verde + chica** |
+| Llanta (rara) | anomalía | chica | anomalía | rechazo ✅ |
+
+Las 3 piezas normales salieron completas y con el LED correcto, y se rechazaron 2 de 3 piezas raras. El squishy esta vez sí engañó a los tres módulos: es blando, de un color parecido al verde, de una altura parecida a la chica y de superficie lisa, así que para mis tres sensores es igual a una pieza normal. Ninguna regla de fusión puede rechazarlo si los tres módulos lo reconocen; haría falta otro sensor (por ejemplo, de peso o de material).
+
+Otra cosa que se ve en la tabla: el módulo de color siempre da un color (casi siempre "verde") aunque la pieza no sea de la familia de color. Por eso en el resultado de la chica y la grande aparece "verde"; no afecta al LED porque manda el estado.
+
 Lo que el sistema todavía no resuelve: en la chica marcada de la prueba 2, el módulo de estado marcó la cara como anomalía (no vio la raya bien), así que la pieza se aceptó sin su estado ("verde + chica"). Es el mismo problema del módulo de estado que está explicado en mi bitácora individual.
 
 Diagrama: `pipeline/figuras/decision.png`.
