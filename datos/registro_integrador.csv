@@ -17,3 +17,40 @@ fecha,decision,modulo,clase,motivo,color,tamano,estado,ventana
 2026-12-09T10:10:38,RECHAZO,tamano,,solo 1 modulo(s) la reconoce(n),anomalia:None:4.95,normal:tamano_grande:0.33,anomalia:None:9.59,datos/ventanas/20261209_101038.csv
 2026-12-09T10:10:44,ACEPTAR,color+tamano+estado,estado_lisa,pieza: lisa + verde + chica,normal:color_verde:0.45,normal:tamano_chica:0.63,normal:estado_lisa:0.06,datos/ventanas/20261209_101044.csv
 2026-12-09T10:10:50,RECHAZO,tamano,,solo 1 modulo(s) la reconoce(n),anomalia:None:3.60,normal:tamano_chica:0.80,anomalia:None:5.15,datos/ventanas/20261209_101050.csv
+2026-12-09T13:39:00,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.71,anomalia:None:2.51,anomalia:None:15.84,datos/ventanas/20261209_133900.csv
+2026-12-09T13:39:05,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.55,anomalia:None:3.46,anomalia:None:39.24,datos/ventanas/20261209_133905.csv
+2026-12-09T13:39:10,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.58,anomalia:None:1.95,anomalia:None:27.03,datos/ventanas/20261209_133910.csv
+2026-12-09T13:39:16,ACEPTAR,color+estado,estado_lisa,pieza: lisa + azul,normal:color_azul:0.11,anomalia:None:1.25,normal:estado_lisa:0.20,datos/ventanas/20261209_133916.csv
+2026-12-09T13:39:21,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.29,anomalia:None:2.46,anomalia:None:28.69,datos/ventanas/20261209_133921.csv
+2026-12-09T13:39:26,ACEPTAR,color+tamano,color_azul,pieza: azul + mediana,normal:color_azul:0.28,normal:tamano_mediana:0.28,anomalia:None:6.23,datos/ventanas/20261209_133926.csv
+2026-12-09T13:39:31,RECHAZO,tamano,,solo 1 modulo(s) la reconoce(n),anomalia:None:10.83,normal:tamano_chica:0.96,anomalia:None:40.78,datos/ventanas/20261209_133931.csv
+2026-12-09T13:41:22,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:9.58,anomalia:None:2.72,anomalia:None:10.52,datos/ventanas/20261209_134122.csv
+2026-12-09T13:41:27,RECHAZO,color,,solo 1 modulo(s) la reconoce(n),normal:color_rojo:0.34,anomalia:None:2.84,anomalia:None:12.47,datos/ventanas/20261209_134127.csv
+2026-12-09T13:41:32,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:9.98,anomalia:None:1.38,anomalia:None:13.09,datos/ventanas/20261209_134132.csv
+2026-12-09T13:41:38,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:9.16,anomalia:None:5.73,anomalia:None:15.16,datos/ventanas/20261209_134138.csv
+2026-12-09T13:41:46,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:9.81,anomalia:None:7.45,anomalia:None:12.58,datos/ventanas/20261209_134146.csv
+2026-12-09T13:47:27,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.67,anomalia:None:2.86,anomalia:None:5.61,datos/ventanas/20261209_134727.csv
+2026-12-09T13:47:32,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:2.15,anomalia:None:2.64,anomalia:None:12.72,datos/ventanas/20261209_134732.csv
+2026-12-09T13:47:37,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:9.40,anomalia:None:7.99,anomalia:None:23.96,datos/ventanas/20261209_134737.csv
+2026-12-09T13:47:43,RECHAZO,color,,solo 1 modulo(s) la reconoce(n),normal:color_verde:0.17,anomalia:None:3.28,anomalia:None:16.55,datos/ventanas/20261209_134743.csv
+2026-12-09T13:47:48,ACEPTAR,color+tamano+estado,estado_lisa,pieza: lisa + verde + grande,normal:color_verde:0.26,normal:tamano_grande:0.77,normal:estado_lisa:0.09,datos/ventanas/20261209_134748.csv
+2026-12-09T13:47:54,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:5.39,anomalia:None:8.15,anomalia:None:1.88,datos/ventanas/20261209_134754.csv
+2026-12-09T13:47:59,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:3.61,anomalia:None:4.99,anomalia:None:4.31,datos/ventanas/20261209_134759.csv
+2026-12-09T13:48:04,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:2.27,anomalia:None:7.88,anomalia:None:17.25,datos/ventanas/20261209_134804.csv
+2026-12-09T13:48:09,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:5.95,anomalia:None:3.95,anomalia:None:6.82,datos/ventanas/20261209_134809.csv
+2026-12-09T13:48:15,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:8.03,anomalia:None:3.30,anomalia:None:18.38,datos/ventanas/20261209_134815.csv
+2026-12-09T13:48:20,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.55,anomalia:None:4.08,anomalia:None:27.37,datos/ventanas/20261209_134820.csv
+2026-12-09T13:48:25,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:6.05,anomalia:None:5.38,anomalia:None:15.46,datos/ventanas/20261209_134825.csv
+2026-12-09T13:48:30,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.81,anomalia:None:7.07,anomalia:None:44.17,datos/ventanas/20261209_134830.csv
+2026-12-09T13:48:35,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.79,anomalia:None:6.52,anomalia:None:39.67,datos/ventanas/20261209_134835.csv
+2026-12-09T13:48:40,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.83,anomalia:None:3.95,anomalia:None:46.48,datos/ventanas/20261209_134840.csv
+2026-12-09T13:48:46,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.75,anomalia:None:4.07,anomalia:None:38.57,datos/ventanas/20261209_134846.csv
+2026-12-09T13:48:51,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:9.66,anomalia:None:11.19,anomalia:None:11.73,datos/ventanas/20261209_134851.csv
+2026-12-09T13:48:58,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:10.52,anomalia:None:4.57,anomalia:None:30.27,datos/ventanas/20261209_134858.csv
+2026-12-09T13:49:03,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:6.33,anomalia:None:2.38,anomalia:None:9.84,datos/ventanas/20261209_134903.csv
+2026-12-09T13:49:09,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:8.68,anomalia:None:4.40,anomalia:None:12.58,datos/ventanas/20261209_134909.csv
+2026-12-09T13:49:14,ACEPTAR,color+tamano+estado,estado_lisa,pieza: lisa + verde + grande,normal:color_verde:0.26,normal:tamano_grande:0.36,normal:estado_lisa:0.34,datos/ventanas/20261209_134914.csv
+2026-12-09T13:49:19,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:9.53,anomalia:None:7.44,anomalia:None:13.09,datos/ventanas/20261209_134919.csv
+2026-12-09T13:49:51,ACEPTAR,color+tamano+estado,estado_lisa,pieza: lisa + verde + grande,normal:color_verde:0.15,normal:tamano_grande:0.45,normal:estado_lisa:0.27,datos/ventanas/20261209_134951.csv
+2026-12-09T13:49:57,ACEPTAR,tamano+estado,estado_lisa,pieza: lisa + mediana,anomalia:None:1.60,normal:tamano_mediana:0.36,normal:estado_lisa:0.37,datos/ventanas/20261209_134957.csv
+2026-12-09T13:50:03,RECHAZO,,,solo 0 modulo(s) la reconoce(n),anomalia:None:6.25,anomalia:None:3.33,anomalia:None:8.34,datos/ventanas/20261209_135003.csv
