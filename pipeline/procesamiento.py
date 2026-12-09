@@ -72,6 +72,12 @@ def limpiar_ventana(x, dom):
     # linea base: la mediana. La pieza ocupa menos de la cuarta parte de la
     # ventana, asi que la mediana cae en el reposo aunque el evento empiece pronto
     base = s.median()
+    if dom == 'color':
+        # En color se usa el CAMBIO EN PORCENTAJE respecto al reposo (semana 13):
+        # el periodo del TCS3200 cambia con la luz del cuarto y la distancia, y con
+        # eso cambian todas las bajadas en la misma proporcion. En % la pieza roja
+        # baja ~75 % el canal rojo con cualquier nivel de luz.
+        return ((s - base) / base * 100).values
     return (s - base).values
 
 
@@ -120,8 +126,9 @@ def _bultos(x, umbral):
 # Las caracteristicas que se QUEDAN en cada dominio (las demas se calculan
 # pero no se usan; la justificacion esta en la bitacora s05 y s06)
 SELECCION = {
+    # color: sin centroide desde la semana 13 (depende de la velocidad de la banda)
     'color':  ['minimo_rojo', 'minimo_verde', 'minimo_azul',
-               'rango_rojo', 'rango_verde', 'rango_azul', 'centroide_rojo'],
+               'rango_rojo', 'rango_verde', 'rango_azul'],
     'tamano': ['minimo', 'rango', 'desv', 'duracion', 'centroide'],
     'estado': ['n_bultos', 'prom_bulto', 'media_evento', 'desv_evento',
                'centroide'],

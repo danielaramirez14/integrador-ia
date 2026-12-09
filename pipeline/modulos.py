@@ -17,8 +17,12 @@ from procesamiento import DOMINIOS, limpiar_ventana, calcular_features
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Confianza minima del clasificador (k-NN: fraccion de vecinos de acuerdo).
-# En estado (SVM) no se usa: su margen no separaba aciertos de errores.
+# En estado no se usa (reentrenado en la semana 13 con pocas pasadas).
 CONFIANZA_MIN = {'color': 0.8, 'tamano': 0.6, 'estado': None}
+
+# Calibracion en vivo del ultrasonico con la pieza grande de referencia (7 cm):
+# en el entrenamiento bajaba 6.49 cm y hoy 7.86 cm -> 0.83 (igual que control.py)
+CALIBRACION = {'color': 1.0, 'tamano': 0.83, 'estado': 1.0}
 
 
 class Modulo:
@@ -34,7 +38,10 @@ class Modulo:
 
     def caracteristicas(self, ventana):
         """ventana: {columna: arreglo crudo} con TODAS las columnas del Arduino."""
-        limpia = {col: limpiar_ventana(ventana[col], self.dom) for col in self.columnas_senal}
+        limpia = {col: limpiar_ventana(ventana[col], self.dom) * CALIBRACION[self.dom]
+                 for col in self.columnas_senal}
+        if self.dom == 'tamano':   # rebotes del ultrasonico (igual que control.py)
+            limpia = {col: np.minimum(x, 1.5) for col, x in limpia.items()}
         return pd.DataFrame([calcular_features(limpia, self.dom)])[self.columnas]
 
     def opinar(self, ventana):

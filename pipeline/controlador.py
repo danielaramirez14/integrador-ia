@@ -119,7 +119,7 @@ if __name__ == '__main__':
 
             # 2. DECIDIR: cada modulo opina y fusion.py arbitra
             opiniones = [m.opinar(ventana) for m in modulos]
-            decision, ganador, clase, motivo = decidir(opiniones)
+            decision, propiedades, clase, motivo = decidir(opiniones)
 
             # 3. ACTUAR
             ser.write(LED[clase] if decision == 'ACEPTAR' else RECHAZO)
@@ -129,11 +129,11 @@ if __name__ == '__main__':
                 extra = '' if o['confianza'] is None else f", confianza {o['confianza']:.2f}"
                 print(f"  {o['modulo']:7s} {o['estado']:15s} {str(o['clase']):16s} "
                       f"error/umbral {o['error'] / o['umbral']:.2f}{extra}")
-            final = clase if decision == 'ACEPTAR' else decision
-            print(f"-> {final}   ({motivo}; decidir tardo {1000 * (time.time() - t0):.0f} ms)")
+            final = motivo if decision == 'ACEPTAR' else decision
+            print(f"-> {final}   (LED: {clase if clase else '3 LEDs'}; {motivo if decision != 'ACEPTAR' else ''} decidir tardo {1000 * (time.time() - t0):.0f} ms)")
 
             # 4. REGISTRAR
-            registrar(ahora, opiniones, decision, ganador, clase, motivo, ventana)
+            registrar(ahora, opiniones, decision, '+'.join(propiedades), clase, motivo, ventana)
 
             time.sleep(1.0)
             ser.write(b'0')

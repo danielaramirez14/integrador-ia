@@ -35,15 +35,47 @@ Prueba sin hardware (ventanas de entrenamiento de un dominio, con los otros sens
 
 ## Semana 13 - Arbitraje y "no sé"
 
-Reglas de `pipeline/fusion.py`:
+Una misma pieza puede tener varias propiedades: la mediana (parada) tiene tamaño y color, la chica (acostada) tiene tamaño y estado, y la grande (parada) tiene tamaño y su cara lisa. Por eso `pipeline/fusion.py` **junta** lo que reconoce cada módulo ("roja + mediana", "marcada + chica").
 
-1. Ningún módulo la reconoce -> **rechazo** (3 LEDs).
-2. Un solo módulo la reconoce -> se acepta con la clase de ese módulo (su LED).
-3. Dos o más la reconocen:
-   - si piden el mismo LED -> se acepta;
-   - si piden LEDs distintos -> gana el que la reconstruye mejor (menor error/umbral);
-   - si los dos mejores casi empatan (diferencia < 0.15) -> **NO SÉ** y se rechaza.
+### Prueba en vivo 1 (política "basta un módulo")
 
-El caso 3 puede pasar con mis piezas: la chica de estado mide 3 cm de alto, igual que la chica de tamaño.
+| Pieza | Color | Tamaño | Estado | Decisión |
+|---|---|---|---|---|
+| Mediana roja | rojo | mediana | lisa | lisa + rojo + mediana, LED de "lisa" ✅ (su cara sí es lisa) |
+| Chica marcada | verde | mediana | marcada | marcada + verde + mediana, LED de "marcada" |
+| Grande | verde | grande | lisa | lisa + verde + grande, LED de "lisa" |
+| Portapilas (rara) | anomalía | grande | anomalía | **aceptada como grande** |
+| Squishy (rara) | verde | anomalía | anomalía | **aceptada como verde** |
+| Llanta (rara) | anomalía | anomalía | anomalía | rechazo ✅ |
 
-**Pendiente:** prueba en vivo con piezas de los tres dominios y casos donde el sistema completo falla aunque los módulos acierten.
+Dónde falló el sistema completo aunque los módulos acertaran:
+
+- **Las piezas raras:** con "basta un módulo", el portapilas y el squishy pasaron porque un solo módulo los reconoció, aunque los otros dos los marcaron como anomalía. Solo se rechazó 1 de 3.
+- Además, en la chica marcada el módulo de tamaño se equivocó (dijo mediana), pero el LED salió bien porque el defecto manda.
+
+### Cambios después de la prueba (versión 2)
+
+1. **Se acepta solo si al menos 2 módulos la reconocen.** Toda pieza real tiene dos propiedades; un objeto ajeno casi nunca engaña a dos módulos a la vez.
+2. **Si no llegan 2 pero alguno duda** (baja confianza) -> **NO SÉ** (3 LEDs).
+3. **Jerarquía del LED (se queda igual):** estado, luego color, luego tamaño. Las piezas de color y la grande también son lisas, así que es correcto que prendan "lisa".
+
+Con las mismas 6 opiniones de la prueba 1, la versión 2 acepta las 3 piezas normales igual que antes y rechaza las 3 piezas raras.
+
+### Prueba en vivo 2 (al menos 2 módulos)
+
+| Pieza | Color | Tamaño | Estado | Decisión |
+|---|---|---|---|---|
+| Mediana roja | rojo | mediana | lisa | lisa + rojo + mediana ✅ |
+| Chica marcada | verde | chica | anomalía | verde + chica (estado no vio la raya) |
+| Grande | verde | grande | lisa | lisa + verde + grande ✅ |
+| Portapilas (rara) | anomalía | mediana | anomalía | rechazo ✅ |
+| Squishy (rara) | verde | anomalía | lisa | **aceptada como lisa + verde** |
+| Llanta (rara) | anomalía | anomalía | anomalía | rechazo ✅ |
+
+Mejoró de 1 a 2 piezas raras rechazadas, pero el squishy engañó a dos módulos a la vez (color y estado). En cambio, **tamaño** sí lo marcó como anomalía. Como toda pieza real tiene un tamaño (las tres familias pasan por el ultrasónico), el cambio final es:
+
+**Versión 3:** se acepta solo si al menos 2 módulos la reconocen **y uno de ellos es tamaño**. Con las opiniones de las pruebas 1 y 2, la versión 3 acepta las 6 piezas normales y rechaza las 6 piezas raras.
+
+Lo que el sistema todavía no resuelve: en la chica marcada de la prueba 2, el módulo de estado marcó la cara como anomalía (no vio la raya bien), así que la pieza se aceptó sin su estado ("verde + chica"). Es el mismo problema del módulo de estado que está explicado en mi bitácora individual.
+
+Diagrama: `pipeline/figuras/decision.png`.
