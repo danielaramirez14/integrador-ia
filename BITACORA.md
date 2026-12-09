@@ -1,12 +1,10 @@
 # Bitácora del proyecto integrador
 
-Trabajo individual: tengo los tres dominios (color, tamaño y estado), así que cada "integrante" del integrador es uno de mis módulos.
-
 ## Revisión 1 (semana 9) - Integración de los clasificadores
 
 ### Estrategia de fusión
 
-Mis tres sensores leen al mismo tiempo: el Arduino manda una línea con las 5 señales (`rojo,verde,azul,distancia_cm,superficie`). El controlador central (`pipeline/controlador.py`) captura una ventana de 200 muestras con las 5 señales cuando cualquiera de los tres sensores detecta una pieza, y se la pasa a los tres módulos. Cada módulo usa su propio clasificador de la semana 7 (k-NN en color y tamaño, SVM en estado) con las mismas funciones de limpieza y características del repositorio individual.
+Los tres sensores leen al mismo tiempo: el Arduino manda una línea con las 5 señales (`rojo,verde,azul,distancia_cm,superficie`). El controlador central (`pipeline/controlador.py`) captura una ventana de 200 muestras con las 5 señales cuando cualquiera de los tres sensores detecta una pieza, y se la pasa a los tres módulos. Cada módulo usa su propio clasificador de la semana 7 (k-NN en color y tamaño, SVM en estado) con las mismas funciones de limpieza y características del repositorio individual.
 
 Como cada familia de piezas pertenece a un solo módulo (las mediana de colores, las de tamaño paradas y las chicas con cinta), la fusión no es "votar", sino decidir **qué módulo reconoce la pieza como suya**. Por eso cada módulo tiene también su detector (semana 12) y la fusión usa sus opiniones (ver semana 13).
 
@@ -23,7 +21,19 @@ Decisión: **cada módulo detecta sus propias anomalías**. Lo elegí porque cad
 
 ## Semana 11 - Agrupamiento con los módulos juntos
 
-En el repositorio individual corrí K-Means y DBSCAN por dominio. Juntar las características de los tres dominios en una sola tabla no tiene sentido con mis datos, porque cada ventana de entrenamiento solo tiene la señal de su propio sensor. Para el integrador, el controlador guarda cada ventana con las 5 señales en `datos/ventanas/`, para tener esos datos combinados.
+`pipeline/clustering.py` toma las 18 ventanas que guardó el controlador en las 3 pruebas en vivo (cada una con las 5 señales), calcula las características de los 3 módulos con su misma función y las junta en una tabla de 16 columnas. PCA a 2 dimensiones explica 47.6 % + 27.1 % (`pipeline/figuras/clustering.png`).
+
+- **K-Means (k = 4):** la mediana roja y la grande quedan juntas, la llanta y el portapilas forman cada uno su propio grupo, y **el squishy cae en el mismo grupo que la chica marcada**.
+- **DBSCAN (eps = 3.4, min_samples = 3):** encuentra 4 grupos sin ruido: mediana roja sola, llanta sola, portapilas solo, y un grupo con chica marcada, grande y squishy.
+
+Conclusión: con los datos de los tres sensores juntos, el portapilas y la llanta se separan solos de las piezas normales, pero el squishy queda pegado a la chica. Es lo mismo que pasó en la prueba en vivo 3: el squishy engaña a los tres módulos.
+
+## Semana 12 - Diseño del detector de anomalías
+
+- **Arquitectura:** un autoencoder por módulo (`dominio_<nombre>/detector.pkl`, código en `dominio_<nombre>/autoencoder.py`): red 8-2-8 (cuello de 2 neuronas, activación tanh) que reconstruye las características del módulo.
+- **Datos de entrenamiento:** solo piezas normales de cada dominio (las de entrenamiento del repositorio `clasificador-piezas-ia`; en estado, las 21 pasadas recapturadas en la semana 13).
+- **Umbral:** percentil del error de reconstrucción de las normales de entrenamiento: color 0.69 (percentil 99), tamaño 0.47 (percentil 95), estado 1.23 (el error más alto de las 21 pasadas).
+- **Cómo entra al bucle:** cada módulo primero pasa su ventana por su detector; si el error supera el umbral, ese módulo opina "anomalía" y no clasifica. Después `fusion.py` junta las opiniones de los tres (ver semana 13).
 
 ## Semana 12 - Política de anomalías del sistema
 

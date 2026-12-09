@@ -2,8 +2,10 @@
 
 Curso de Inteligencia Artificial.
 
-- Integrante: Daniela Elizabeth Ramírez Alvarado (220398884). Trabajo individual: los tres módulos y el controlador central son míos.
-- Repositorio individual de prácticas: `clasificador-piezas-ia` (de ahí salen los modelos y detectores de cada módulo).
+- Alumno: Daniela Elizabeth Ramírez Alvarado
+- Código: 220398884
+- Dominios: clasificación por color (rojo, verde, azul), estado (lisa, marcada, rayada), y tamaño (pequeña, mediana, grande).
+- Repositorio de prácticas: `clasificador-piezas-ia` (de ahí salen los modelos y detectores de cada módulo).
 
 ## Módulos
 
@@ -79,6 +81,12 @@ Todos los módulos exponen la misma función: `opinar(ventana_cruda)` devuelve e
 
 Cada pieza queda en `datos/registro_integrador.csv` (decisión y la opinión de los tres módulos) y su ventana cruda en `datos/ventanas/`. Esas ventanas, con las 5 señales juntas, son los datos para entrenar más adelante un autoencoder compartido.
 
+## Agrupamiento con los módulos juntos (semana 11)
+
+![clustering](pipeline/figuras/clustering.png)
+
+Con las 18 ventanas de las pruebas en vivo y las características de los 3 módulos juntas, el portapilas y la llanta se separan solos, pero el squishy queda en el mismo grupo que la chica marcada (ver bitácora).
+
 ## Diagrama de decisión del sistema completo
 
 ![decisión](pipeline/figuras/decision.png)
@@ -98,8 +106,9 @@ Cada pieza queda en `datos/registro_integrador.csv` (decisión y la opinión de 
 | `pipeline/modulos.py`, `pipeline/fusion.py` | la función común de cada módulo y el arbitraje |
 | `pipeline/control/control.ino` | Arduino: lee los 3 sensores en una sola línea y obedece `1`, `2`, `3`, `X`, `0` (`arduino/control/control.ino` es la misma copia) |
 | `pipeline/figuras/decision.png` | diagrama de decisión |
+| `pipeline/clustering.py`, `pipeline/figuras/clustering.png` | agrupamiento de los datos de los 3 módulos juntos (semana 11) |
 | `dominio_<nombre>/modelo.pkl`, `detector.pkl`, `autoencoder.py`, `features.csv` | uno por módulo |
-| `sensores.ino`, `leer_sensores.py`, `adquirir.py`, `limpiar.py`, `features.py`, `entrenar.py`, figuras de cada dominio | en mi repositorio individual `clasificador-piezas-ia` (`codigo/`, `figuras/`), que procesa los tres dominios |
+| `sensores.ino`, `leer_sensores.py`, `adquirir.py`, `limpiar.py`, `features.py`, `entrenar.py`, figuras de cada dominio | en el repositorio `clasificador-piezas-ia` (`codigo/`, `figuras/`), que procesa los tres dominios |
 | Registro de cada pieza | `datos/registro_integrador.csv` y `datos/ventanas/` (se llenan al correr el controlador) |
 
 ## Pendiente
