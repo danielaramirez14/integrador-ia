@@ -4,7 +4,7 @@
 
 ### Estrategia de fusión
 
-Los tres sensores leen al mismo tiempo: el Arduino manda una línea con las 5 señales (`rojo,verde,azul,distancia_cm,superficie`). El controlador central (`pipeline/controlador.py`) captura una ventana de 200 muestras con las 5 señales cuando cualquiera de los tres sensores detecta una pieza, y se la pasa a los tres módulos. Cada módulo usa su propio clasificador de la semana 7 (k-NN en color y tamaño, SVM en estado) con las mismas funciones de limpieza y características del repositorio individual.
+Los tres sensores leen al mismo tiempo: el Arduino manda una línea con las 5 señales (`rojo,verde,azul,distancia_cm,superficie`). El controlador central (`pipeline/controlador.py`) captura una ventana de 200 muestras con las 5 señales cuando cualquiera de los tres sensores detecta una pieza, y se la pasa a los tres módulos. Cada módulo usa su propio clasificador de la semana 7 (k-NN en color y tamaño; en estado, SVM y desde la semana 13 k-NN) con las mismas funciones de limpieza y características del repositorio `clasificador-piezas-ia`.
 
 Como cada familia de piezas pertenece a un solo módulo (las mediana de colores, las de tamaño paradas y las chicas con cinta), la fusión no es "votar", sino decidir **qué módulo reconoce la pieza como suya**. Por eso cada módulo tiene también su detector (semana 12) y la fusión usa sus opiniones (ver semana 13).
 
@@ -101,6 +101,6 @@ Las 3 piezas normales salieron completas y con el LED correcto, y se rechazaron 
 
 Otra cosa que se ve en la tabla: el módulo de color siempre da un color (casi siempre "verde") aunque la pieza no sea de la familia de color. Por eso en el resultado de la chica y la grande aparece "verde"; no afecta al LED porque manda el estado.
 
-Lo que el sistema todavía no resuelve: en la chica marcada de la prueba 2, el módulo de estado marcó la cara como anomalía (no vio la raya bien), así que la pieza se aceptó sin su estado ("verde + chica"). Es el mismo problema del módulo de estado que está explicado en mi bitácora individual.
+Lo que el sistema todavía no resuelve: en la chica marcada de la prueba 2, el módulo de estado marcó la cara como anomalía (no vio la raya bien), así que la pieza se aceptó sin su estado ("verde + chica"). Es el mismo problema del módulo de estado que está explicado en la bitácora de `clasificador-piezas-ia` (semana 13).
 
 Diagrama: `pipeline/figuras/decision.png`.
